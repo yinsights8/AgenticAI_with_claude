@@ -1,3 +1,7 @@
+"""
+This is a simple AI agent that can answer questions using web search and calculations.
+"""
+
 from openai import OpenAI
 from dotenv import load_dotenv
 import json
