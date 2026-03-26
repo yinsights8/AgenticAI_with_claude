@@ -6,6 +6,15 @@ load_dotenv()
 tavily = TavilyClient(api_key=os.getenv("TAVILY_API_KEY"))
 
 
+def calculate(expression: str) -> str:
+    """A real calculator tool."""
+    print(f"  [Tool] calculate('{expression}')")
+    try:
+        return str(eval(expression))  # safe for simple math
+    except Exception as e:
+        return f"Error: {e}"
+
+
 def web_search(query: str, max_results: int = 5, depth:str="basic") -> list[dict]:
     """
     Search the web for information on any topic and return clean results
