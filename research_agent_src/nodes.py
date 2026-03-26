@@ -37,8 +37,9 @@ def planner_node(state: ResearchState):
         SystemMessage(content="""
         You are a research planning agent. 
         Decide the Next step: 
-        - if you need more info: repond with exactly: SEARCH: <your search query>
-        - if you have enough info: respond with exactly: DONE
+        - if you need more info: repond with ONLY exactly: SEARCH: <your search query> with no extra text
+        - if you have enough info: respond with ONLY exactly: DONE
+        - if you need to calculate something: respond with ONLY exactly: CALCULATE: <your calculation> with no extra text
         """),
         HumanMessage(content=f"""
         Research Topic: {state['query']}
@@ -77,7 +78,22 @@ def search_node(state: ResearchState):
     return {"sources_used": sources_used}
 
 
-# ==================== NODE 3: WRITER ========================
+# ============== NODE 3: CALCULATE ==============
+def calculate_node(state: ResearchState):
+    """
+    Extracts calculation from planner and runs it.
+    """
+    thought = state["thoughts"]
+    expression = thought.replace("CALCULATE:", "").strip()
+    
+    print(f" [Calculator] Evaluating: {expression}")
+    result = calculate(expression)
+    
+    print(f" [Calculator] Result: {result}")
+    return {"thoughts": f"Calculation result: {result}"}
+
+
+# ==================== NODE 4: WRITER ========================
 # Reads all search results and writes the final report
 def writer_node(state: ResearchState) -> dict:
     """

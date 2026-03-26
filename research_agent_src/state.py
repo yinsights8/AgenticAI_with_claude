@@ -21,3 +21,5 @@ class ResearchState(TypedDict):
 
     # sources used 
     sources_used: int
+
+    calculation_results: float

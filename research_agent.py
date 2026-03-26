@@ -18,6 +18,7 @@ def run(query: str):
         "thoughts":       "",
         "search_results": [],
         "sources_used":   0,
+        "calculation_results": 0.0,
         "report":         "",
         "steps":          0,
     }
@@ -37,4 +38,4 @@ def run(query: str):
 
 
 if __name__ == "__main__":
-    run("What are the best AI agent frameworks in 2025?")
+    run("What are the best AI agent frameworks in 2025? and what is 80 * 50 ?")
